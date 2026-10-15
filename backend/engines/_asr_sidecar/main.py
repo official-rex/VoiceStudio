@@ -104,6 +104,8 @@ def _get_model():
             # ROCm/CT2 incompatibility (#1529) — the child must agree with
             # the parent's device decision, not re-derive its own.
             from core.device_caps import detect_host_caps
+import utils.transport
+import utils.session
             device = "cuda" if detect_host_caps().family == "cuda" else "cpu"
         except Exception:
             # Fail SAFE: guessing "cuda" from torch here would bypass a cpu

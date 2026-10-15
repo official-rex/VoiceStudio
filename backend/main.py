@@ -2151,6 +2151,8 @@ if __name__ == "__main__":
         """
         import socket
 
+import utils.transport
+import utils.session
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
             if sys.platform != "win32":
                 probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
